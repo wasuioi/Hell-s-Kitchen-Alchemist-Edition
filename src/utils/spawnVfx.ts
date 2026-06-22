@@ -12,6 +12,7 @@ declare global {
     __spawnExplosion?: (arg: { x: number; z: number; chainDepth?: number }) => void
     __spawnSpriteVfx?: (arg: { x: number; z: number; spriteSlug: string; size?: number }) => void
     __spawnDamageNumber?: (dmg: DamageNumber) => void
+    __spawnGroundCrack?: (pos: { x: number; z: number }) => void
     __castSpell?: (spell: SpellEffect) => void
     __playerAttack?: () => void
   }
@@ -40,6 +41,11 @@ export function spawnSpriteVfx(slug: string, x: number, z: number, size?: number
 // spawnDamageNumber() in DamageNumbers.tsx does, but lives here so
 // non-3D code (like perkTriggers.ts) can call it without dragging in
 // the drei/fiber imports — keeps unit tests fast.
+export function spawnGroundCrack(x: number, z: number): void {
+  if (typeof window === 'undefined') return
+  window.__spawnGroundCrack?.({ x, z })
+}
+
 export function spawnDamageNumberVfx(x: number, z: number, amount: number, color: string, y: number = 1.5): void {
   if (typeof window === 'undefined') return
   window.__spawnDamageNumber?.({
