@@ -14,17 +14,7 @@ interface Explosion {
   chainDepth: number
 }
 
-declare global {
-  interface Window {
-    __spawnExplosion?: (arg: { x: number; z: number; chainDepth?: number }) => void
-  }
-}
-
 let nextExplosionId = 0
-
-export function spawnExplosion(x: number, z: number, chainDepth = 0) {
-  window.__spawnExplosion?.({ x, z, chainDepth })
-}
 
 const EXPLOSION_LIFETIME = 1.2
 
