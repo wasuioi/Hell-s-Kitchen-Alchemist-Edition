@@ -8,7 +8,7 @@ import Enemy from './Enemy'
 import { spawnDamageNumber } from './DamageNumbers'
 import { getDistance } from '../utils/collision'
 import type { EnemyType } from '../types'
-import { spawnExplosion } from './ExplosionEffect'
+import { spawnExplosionVfx } from '../utils/spawnVfx'
 
 const SPAWN_INTERVAL_BASE = 3
 // Per-wave enemy count — ramps up so early waves feel compact and the peak hits fast.
@@ -159,7 +159,7 @@ export default function EnemyManager() {
         }
 
         // Spawn explosion visual effect
-        spawnExplosion(enemy.position.x, enemy.position.z, det.chainDepth)
+        spawnExplosionVfx(enemy.position.x, enemy.position.z, det.chainDepth)
 
         // Screen shake + start death animation for the exploder
         useGameStore.getState().triggerScreenShake(0.6, 200)
