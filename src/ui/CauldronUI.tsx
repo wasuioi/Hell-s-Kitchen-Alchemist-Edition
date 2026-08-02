@@ -14,7 +14,7 @@ export default function CauldronUI() {
   const [cooldownProgress, setCooldownProgress] = useState(0)
 
   useEffect(() => {
-    if (cookCooldown === 0) { setCooldownProgress(0); return }
+    if (cookCooldown === 0) return
     const interval = setInterval(() => {
       const now = performance.now() / 1000
       const elapsed = now - cookCooldown
